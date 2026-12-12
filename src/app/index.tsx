@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -313,6 +314,25 @@ export default function App() {
       alwaysBounceVertical={true}
       overScrollMode="always"
       showsVerticalScrollIndicator={false}>
+
+      {/* Top Tab Menu */}
+      <View style={styles.tabMenuContainer}>
+        <View style={[styles.tabItem, styles.tabItemActive]}>
+          <Text style={[styles.tabItemText, styles.tabItemTextActive]}>🏠 Home</Text>
+        </View>
+
+        <Link href="/users" asChild>
+          <Pressable
+            android_ripple={{ color: '#6c5ce720' }}
+            style={({ pressed }) => [
+              styles.tabItem,
+              pressed && styles.tabItemPressed,
+            ]}>
+            <Text style={styles.tabItemText}>👥 Users Page</Text>
+          </Pressable>
+        </Link>
+      </View>
+
       {/* Row 1: Welcome & Counter (2 on Desktop, 2 on Android if fits, else 1) */}
       <View style={rowStyle}>
         <View style={[styles.subContainer, { backgroundColor: '#f5c3f7' }]}>
@@ -637,6 +657,51 @@ const styles = StyleSheet.create({
     maxWidth: 960,
     width: '100%',
     alignSelf: 'center',
+  },
+
+  tabMenuContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    backgroundColor: '#ffffff',
+    borderRadius: 24,
+    padding: 8,
+    gap: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+
+  tabItem: {
+    flex: 1,
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    backgroundColor: '#f1f2f6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+
+  tabItemActive: {
+    backgroundColor: '#6c5ce7',
+  },
+
+  tabItemPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
+  },
+
+  tabItemText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#2d3436',
+    textAlign: 'center',
+  },
+
+  tabItemTextActive: {
+    color: '#ffffff',
   },
 
   row: {
