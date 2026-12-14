@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { BackButton } from "@/components/back-button";
+
 export default function Counter() {
     const [count, setCount] = useState(0);
 
     return (
         <View style={style.container}>
-            <Text style={style.countText}>{count}</Text>
-            <Pressable style={style.button} onPress={() => setCount(count + 1)}>
-                <Text style={style.buttonText}>Add +</Text>
-            </Pressable>
+            <BackButton />
+            <View style={style.content}>
+                <Text style={style.countText}>{count}</Text>
+                <Pressable style={style.button} onPress={() => setCount(count + 1)}>
+                    <Text style={style.buttonText}>Add +</Text>
+                </Pressable>
+            </View>
         </View>
     )
 }
@@ -17,9 +22,13 @@ export default function Counter() {
 const style = StyleSheet.create({
     container: {
         flex: 1,
+        padding: 16,
+        backgroundColor: '#111827',
+    },
+    content: {
+        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#111827',
     },
     countText: {
         color: '#FFFFFF',

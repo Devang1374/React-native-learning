@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 
+import { BackButton } from "@/components/back-button";
+
 export default function task() {
     type Task = {
         id: string,
@@ -28,6 +30,7 @@ export default function task() {
 
     return (
         <SafeAreaView style={style.container}>
+            <BackButton style={style.backButton} />
             <View style={style.row}>
                 <TextInput value={task} style={style.input} onChangeText={setTask} placeholder="Enter Your Task..." />
                 <Pressable style={style.addButton} onPress={saveTask}>
@@ -54,6 +57,9 @@ const style = StyleSheet.create({
         paddingHorizontal: 20,
         paddingTop: 16,
         backgroundColor: '#111827',
+    },
+    backButton: {
+        marginBottom: 12,
     },
     row: {
         flexDirection: 'row',
