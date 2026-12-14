@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function task() {
     type Task = {
@@ -22,8 +22,12 @@ export default function task() {
         setTask('');
     }
 
+    function deleteTask(id: string) {
+        setSavedTask(savedTask.filter((item) => item.id !== id));
+    }
+
     return (
-        <View style={style.container}>
+        <SafeAreaView style={style.container}>
             <View style={style.row}>
                 <TextInput value={task} style={style.input} onChangeText={setTask} placeholder="Enter Your Task..." />
                 <Pressable style={style.addButton} onPress={saveTask}>
@@ -31,24 +35,24 @@ export default function task() {
                 </Pressable>
             </View>
             <FlatList
-                style={style.list}
                 data={savedTask}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
-                    <View style={style.taskCard}>
+                    <Pressable onPress={() => deleteTask(item.id)} style={style.taskCard}>
                         <Text style={style.taskText}>{item.title}</Text>
-                    </View>
+                        <Text style={style.deleteHint}>Tap To Delete</Text>
+                    </Pressable>
                 )}
             />
-        </View>
+        </SafeAreaView>
     );
 }
 
 const style = StyleSheet.create({
     container: {
         flex: 1,
-        paddingTop: 60, // keeps content below the phone's top status bar
         paddingHorizontal: 20,
+        paddingTop: 16,
         backgroundColor: '#111827',
     },
     row: {
@@ -75,10 +79,10 @@ const style = StyleSheet.create({
         fontWeight: 'bold',
         fontSize: 16,
     },
-    list: {
-        flex: 1,
-    },
     taskCard: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
         backgroundColor: '#1F2937',
         padding: 16,
         borderRadius: 8,
@@ -87,5 +91,9 @@ const style = StyleSheet.create({
     taskText: {
         color: '#F9FAFB',
         fontSize: 16,
+    },
+    deleteHint: {
+        color: '#EF4444',
+        fontSize: 12,
     },
 });
