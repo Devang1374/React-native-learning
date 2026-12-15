@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
-
 import { BackButton } from "@/components/back-button";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from "react";
+import { FlatList, Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function task() {
     type Task = {
@@ -10,22 +10,35 @@ export default function task() {
     }
 
     const [task, setTask] = useState('');
-    const [savedTask, setSavedTask] = useState<Task[]>([
-        { id: '1', title: 'Learning React' }
-    ]);
+    const [savedTask, setSavedTask] = useState<Task[]>([]);
 
-    function saveTask() {
+    useEffect(() => {
+        AsyncStorage.getItem('my_task').then((data) => {
+            if (data) {
+                const tasks = JSON.parse(data);
+                if (tasks) setSavedTask(tasks);
+            }
+        })
+    }, [])
+
+    async function saveTask() {
         if (!task.trim()) return;
         const newTask: Task = {
             id: Date.now().toString(),
             title: task.trim()
         }
-        setSavedTask([newTask, ...savedTask]);
+
+        const updatedTask = [newTask, ...savedTask];
+        setSavedTask(updatedTask);
+
+        await AsyncStorage.setItem('my_task', JSON.stringify(updatedTask));
         setTask('');
     }
 
-    function deleteTask(id: string) {
-        setSavedTask(savedTask.filter((item) => item.id !== id));
+    async function deleteTask(id: string) {
+        const updatedTask = savedTask.filter((task) => task.id !== id);
+        setSavedTask(updatedTask);
+        await AsyncStorage.setItem('my_task', JSON.stringify(updatedTask));
     }
 
     return (
